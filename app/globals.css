@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Design directions
+   Every colour is stored as an "R G B" triple so Tailwind can apply
+   opacity to it (bg-brand/10 and so on).
+   ------------------------------------------------------------------ */
+
+:root,
+[data-theme="limex"] {
+  --bg: 249 250 251;
+  --surface: 255 255 255;
+  --line: 214 223 232;
+  --ink: 10 26 38;
+  --muted: 88 104 120;
+  --brand: 0 106 167; /* Swedish blue — the poles are built on Swedish technology */
+  --accent: 232 178 58; /* brass, like the ball on top of the pole */
+  --on-brand: 255 255 255;
+
+  --radius: 2px;
+  --shadow: 0 1px 0 rgb(var(--line));
+  --shadow-lift: 0 18px 40px -24px rgb(10 26 38 / 0.45);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+}
+
+[data-theme="clean"] {
+  --bg: 255 255 255;
+  --surface: 247 249 251;
+  --line: 226 232 240;
+  --ink: 15 27 45;
+  --muted: 100 116 139;
+  --brand: 22 58 95;
+  --accent: 198 54 60;
+  --on-brand: 255 255 255;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(15 27 45 / 0.05);
+  --shadow-lift: 0 20px 45px -30px rgb(15 27 45 / 0.35);
+
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+}
+
+[data-theme="modern"] {
+  --bg: 8 12 20;
+  --surface: 16 23 35;
+  --line: 39 50 68;
+  --ink: 236 242 249;
+  --muted: 145 161 182;
+  --brand: 92 160 255;
+  --accent: 245 199 96;
+  --on-brand: 8 12 20; /* the modern brand blue is bright — dark text reads on it */
+
+  --radius: 16px;
+  --shadow: 0 1px 0 rgb(var(--line));
+  --shadow-lift: 0 24px 60px -30px rgb(0 0 0 / 0.9);
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+}
+
+/* ------------------------------------------------------------------
+   Boje srpske zastave
+   Ovo nisu boje teme nego činjenica o zastavi — iste su u sva tri
+   dizajna, pa se namerno definišu jednom i nijedna tema ih ne menja.
+   ------------------------------------------------------------------ */
+
+:root {
+  --flag-red: 198 54 60;
+  --flag-blue: 12 64 118;
+  --flag-white: 255 255 255;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchors land below the sticky header instead of under it. */
+  scroll-padding-top: 88px;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  /* Room for the mobile bottom bar. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+::selection {
+  background-color: rgb(var(--brand));
+  color: rgb(var(--bg));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 32px;
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.04;
+  }
+
+  /* Small uppercase label above a section title. */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--brand));
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 112px;
+    }
+  }
+
+  .card {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--line));
+    border-radius: var(--radius);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    padding: 0.85rem 1.5rem;
+    transition: transform 0.15s ease, background-color 0.15s ease,
+      border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--brand));
+    color: rgb(var(--on-brand));
+    border: 1px solid rgb(var(--brand));
+  }
+
+  .btn-primary:hover {
+    background-color: rgb(var(--ink));
+    border-color: rgb(var(--ink));
+    color: rgb(var(--bg));
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: rgb(var(--ink));
+    border: 1px solid rgb(var(--line));
+  }
+
+  .btn-ghost:hover {
+    border-color: rgb(var(--brand));
+    color: rgb(var(--brand));
+  }
+
+  .field {
+    width: 100%;
+    background-color: rgb(var(--bg));
+    border: 1px solid rgb(var(--line));
+    border-radius: var(--radius);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    color: rgb(var(--ink));
+    transition: border-color 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: rgb(var(--muted) / 0.75);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: rgb(var(--brand));
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   The wind
+   A flag built from vertical slices, each one a beat behind the last.
+   ------------------------------------------------------------------ */
+
+@keyframes flagwave {
+  0%,
+  100% {
+    transform: translateY(calc(var(--amp, 4) * -1px));
+  }
+  50% {
+    transform: translateY(calc(var(--amp, 4) * 1px));
+  }
+}
+
+/* Amplitude grows from the hoist to the fly end, so the edge tied to the
+   pole stays put and the far edge travels most — the way cloth behaves. */
+.flag-slice {
+  animation: flagwave 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes risein {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: risein 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flag-slice,
+  .rise {
+    animation: none !important;
+  }
+}
